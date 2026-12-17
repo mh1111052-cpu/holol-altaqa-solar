@@ -225,9 +225,8 @@ const CFG = {
   company: 'حلول الطاقة للطاقة الشمسية',   // اسم الشركة يظهر أعلى الصفحة وفي الطلب
   phones: ['01013891612','01016091607'],    // أرقام التليفون
   whatsapp: '01016091607',                  // الرقم اللي الطلبات بتوصله على واتساب
-  // إشعار تلقائي على واتساب لما العميل يخلّص الطلب (خدمة CallMeBot):
-  // حط هنا الـ apikey اللي CallMeBot بيبعته لرقم الواتساب. فاضي = مفيش إشعار تلقائي.
-  notifyKey: ''
+  // إيميل الشركة: كل طلب يتكمّل بيوصل عليه تلقائيًا (خدمة FormSubmit المجانية). فاضي = مفيش إشعار.
+  notifyEmail: 'mh1111052@gmail.com'
 };
 
 const IC = {
@@ -495,7 +494,7 @@ function render(){
           <p class="hint" style="margin-top:14px">ده ترشيح مبدئي. المهندس هيأكد المقاس بعد المعاينة ويبعتلك عرض السعر.</p></div>
       </div>
       <div class="actions"><a class="btn wa" href="${waURL(CFG.whatsapp)}?text=${msg}" target="_blank" rel="noopener">إرسال الطلب على واتساب</a><button type="button" class="btn sec" id="copy">نسخ الطلب</button><button type="button" class="btn sec" data-go="1">تعديل</button><button type="button" class="btn sec" id="reset">طلب جديد</button></div>
-      ${S.sent?'<p class="hint" style="color:var(--ok)">وصل طلبك للشركة، وهنتواصل معاك قريب.</p>':''}<p class="hint">ابعت الطلب على واتساب <span dir="ltr">${CFG.whatsapp}</span>، أو كلّمنا على <span dir="ltr">${CFG.phones.join(' / ')}</span>.</p>
+      <p class="hint" style="color:var(--ok);font-weight:500">تم تسجيل طلبك، ومهندس من الشركة هيتواصل معاك قريب.</p><p class="hint">ابعت الطلب على واتساب <span dir="ltr">${CFG.whatsapp}</span>، أو كلّمنا على <span dir="ltr">${CFG.phones.join(' / ')}</span>.</p>
       <textarea id="copyBox" readonly aria-label="نص الطلب"></textarea>`;
   }
 }
@@ -510,11 +509,17 @@ function text(){
 }
 
 function notify(){
-  if(!CFG.notifyKey||S.sent) return;
+  if(!CFG.notifyEmail||S.sent) return;
+  const r=calc(), c=S.c, data={
+    _subject:`طلب جديد ${S.no} — ${sub().name} — ${c.cName}`, _template:'table', _captcha:'false',
+    'رقم الطلب':S.no, 'الاسم':c.cName, 'الموبايل':c.cPhone, 'المحافظة':c.cGov, 'العنوان':c.cAddr||'-', 'وقت التواصل':c.cTime||'أي وقت', 'ملاحظات':c.cNotes||'-',
+    'نوع المنظومة':`${cat().name} / ${sub().name}`, 'الترشيح المبدئي':r.head, 'التفاصيل':text()
+  };
+  S.sent=true; save();
   try{
-    const u='https://api.callmebot.com/whatsapp.php?phone=2'+CFG.whatsapp.replace(/\D/g,'')+'&apikey='+encodeURIComponent(CFG.notifyKey)+'&text='+encodeURIComponent('🔔 طلب جديد من التطبيق\n'+text());
-    new Image().src=u; S.sent=true; save();
-  }catch(_){}
+    fetch('https://formsubmit.co/ajax/'+encodeURIComponent(CFG.notifyEmail),{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)})
+      .then(x=>{if(!x.ok)throw 0}).catch(()=>{S.sent=false;save();});
+  }catch(_){S.sent=false;}
 }
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('show'),2200);}
 function go(i){S.step=i;render();save();scrollTo({top:i?$('main').offsetTop-8:0,behavior:'smooth'});}
