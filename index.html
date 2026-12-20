@@ -3,8 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>اختيار منظومة الطاقة الشمسية</title>
-<meta name="claude:search" content="تطبيق عربي يساعد العميل يختار منظومة الطاقة الشمسية المناسبة: ري بالطلمبات الغاطسة والسطحية، إنارة شوارع وكشافات، منظومات متصلة بالشبكة، ومنفصلة عن الشبكة أو هجين. العميل يختار النوع ويدخل بياناته فيحسب التطبيق مقاس مبدئي للألواح والإنفرتر والبطاريات ويجهّز طلب يتبعت على واتساب. واجهة بالأخضر الغامق والأصفر الذهبي على شكل معالج خطوات، مع أرقام التواصل.">
+<title>حلول الطاقة: اختار منظومتك الشمسية</title>
+<meta name="description" content="اختار منظومة الطاقة الشمسية المناسبة ليك وسجّل طلبك على واتساب: ري، إنارة، متصلة بالشبكة أو منفصلة عنها.">
+<meta property="og:title" content="حلول الطاقة: اختار منظومتك الشمسية">
+<meta property="og:description" content="جاوب على كام سؤال، وابعت طلبك على واتساب لمهندس الشركة.">
+<meta property="og:image" content="https://mh1111052-cpu.github.io/holol-altaqa-solar/icon-512.png">
+<meta property="og:type" content="website">
 <meta name="theme-color" content="#074436">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png" type="image/png">
@@ -44,7 +48,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .brand{font-weight:500;opacity:.85;margin-bottom:10px}
 .lead{font-size:17px;max-width:44ch;margin-top:14px}
 .hero-t{padding-bottom:36px}
-.art{width:100%;height:auto;display:block;margin-bottom:-2px}
+.art{border-radius:0 0 18px 18px;margin-block:24px 30px!important;width:100%;height:auto;display:block;margin-bottom:-2px}
 .steps{list-style:none;margin:0;padding:0;display:flex;gap:6px;flex-wrap:wrap;position:relative;z-index:1;margin-top:-6px}
 .steps li{flex:1 1 120px}
 .steps button{width:100%;min-height:48px;border:0;border-radius:12px 12px 0 0;background:rgba(255,255,255,.14);color:#fff;display:flex;align-items:center;gap:8px;padding:8px 12px;cursor:pointer;font-weight:500;text-align:start}
@@ -117,7 +121,7 @@ select:focus,textarea:focus,.txt:focus{border-color:var(--acc);outline:none}
 .pri{background:var(--acc);color:var(--acc-ink)}
 .pri:disabled{opacity:.45;cursor:not-allowed}
 .sec{background:var(--card);color:var(--ink)}
-.wa{background:#1fa855;color:#fff}
+.wa{background:#15803d;color:#fff}
 .err{color:#c0392b;font-size:14px;min-height:1.4em}
 
 /* summary */
@@ -141,6 +145,12 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
 @media(max-width:820px){.hero-in,.two,.ticket{grid-template-columns:minmax(0,1fr)}.art{max-width:520px;margin-inline:auto}.res{position:static}}
 @media(max-width:600px){.steps li{flex:1 1 0}.hero-t{padding-bottom:8px}.steps span{display:none}.steps button{justify-content:center}.apps th:nth-child(1){width:auto}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.calls .inst{display:inline-flex;align-items:center;min-height:44px;padding:6px 16px;border-radius:999px;border:0;background:var(--acc);color:var(--acc-ink);font-weight:700;cursor:pointer}
+[hidden]{display:none!important}
+.todo{background:light-dark(#e7f6ed,#10301f);border-radius:14px;padding:14px 16px;margin-top:14px}.todo b{font-size:18px;display:block}
+.hero-in{align-items:center}
+@media(max-width:820px){.art{display:none}.hero{padding-top:20px}.hero-t{padding-bottom:22px}.lead{font-size:16px;margin-top:10px}.logo small{display:none}.calls{width:100%}.calls a,.calls .inst{flex:1;justify-content:center;font-size:14px;padding:6px 8px;white-space:nowrap}.calls a svg{display:none}}
+@media(max-width:600px){.apps,.apps tbody{display:block}.apps thead{display:none}.apps tr{display:grid;grid-template-columns:1fr 1fr 1fr 44px;gap:6px;border:1.5px solid var(--line);border-radius:12px;padding:8px;margin-bottom:8px}.apps td{padding:0}.apps td:nth-child(1){grid-column:1/4}.apps td:nth-child(5){grid-column:4;grid-row:1}.apps td:nth-child(n+2):nth-child(-n+4)::before{display:block;font-size:12.5px;color:var(--mute);text-align:center}.apps td:nth-child(2)::before{content:"وات"}.apps td:nth-child(3)::before{content:"عدد"}.apps td:nth-child(4)::before{content:"ساعات/يوم"}.cats{grid-template-columns:1fr 1fr;gap:10px}.cat{min-height:0;padding:14px}.cat svg{width:40px;height:40px}.cat h3{font-size:16px;line-height:1.35}.cat p{font-size:13.5px;line-height:1.5}.nav .pri{flex:1}.actions .wa{width:100%}}
 </style>
 </head>
 <body>
@@ -150,7 +160,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
     <div class="hero-t">
       <p class="brand">حاسبة واختيار منظومات الطاقة الشمسية</p>
       <h1>اختار منظومة الطاقة الشمسية المناسبة ليك</h1>
-      <p class="lead">ري، إنارة، متصلة بالشبكة أو منفصلة عنها. جاوب على كام سؤال بسيط، والتطبيق يحسبلك مقاس مبدئي للمنظومة ويجهّز طلبك عشان مهندس يتواصل معاك.</p>
+      <p class="lead">ري، إنارة، متصلة بالشبكة أو منفصلة عنها. جاوب على كام سؤال بسيط، والتطبيق يحسبلك مقاس مبدئي للمنظومة ويبعت طلبك على واتساب لمهندس الشركة.</p>
     </div>
     <svg class="art" viewBox="0 0 520 290" role="img" aria-label="رسم لألواح شمسية وعمود إنارة وبيت وطلمبة مياه تحت الشمس">
       <defs>
@@ -164,7 +174,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
       <circle cx="90" cy="56" r="34" fill="#ecad07"/>
       <circle cx="80" cy="46" r="14" fill="#ffe27a"/>
       <path d="M0 210 C90 170 170 188 260 176 C350 164 430 150 520 176 L520 290 L0 290Z" fill="#fff" opacity=".28"/>
-      <path d="M0 240 C120 222 230 232 330 226 C420 220 470 214 520 222 L520 290 L0 290Z" fill="var(--bg)"/>
+      <path d="M0 240 C120 222 230 232 330 226 C420 220 470 214 520 222 L520 290 L0 290Z" fill="#0f5f4a"/>
       <!-- street light -->
       <g>
         <polygon points="452,92 420,236 490,236" fill="#ffd257" opacity=".35"/>
@@ -279,7 +289,7 @@ const DEF = {
   offgrid:s=>({ofDays:s==='hybrid'?'0.5':s==='tower'?'2':'1',ofBat:'li'})
 };
 
-const STEPS = ['نوع المنظومة','التفاصيل','بياناتك','الطلب'];
+const STEPS = ['نوع المنظومة','التفاصيل','سجّل بياناتك','الطلب'];
 const PSH = 5.5, YIELD = 1650, PANEL = 585;
 const HP = [1,1.5,2,3,4,5.5,7.5,10,12.5,15,20,25,30,40,50,60,75,100,125,150];
 const VFD = [0.75,1.5,2.2,4,5.5,7.5,11,15,18.5,22,30,37,45,55,75,90,110,132];
@@ -291,13 +301,18 @@ const LBAT = [12,20,30,40,50,60,80,100,120,150,200,250,300];
 const $ = i=>document.getElementById(i);
 const waURL = p=>'https://wa.me/2'+p.replace(/\D/g,'');
 const up = (a,x)=>a.find(v=>v>=x-1e-9) ?? a[a.length-1];
+/* أكبر من أكبر مقاس؟ يتقسم على كذا وحدة متساوية */
+const split = (a,x)=>{const k=Math.max(1,Math.ceil(x/a[a.length-1]-1e-9));return [k,up(a,x/k)]};
+const times = (k,s)=>k>1?`${k} × ${s}`:s;
 const fmt = (n,d=1)=>Number(n).toLocaleString('en-US',{maximumFractionDigits:d});
 const esc = s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const cat = ()=>CATS.find(c=>c.id===S.cat);
 const sub = ()=>cat()?.subs.find(s=>s.id===S.sub);
 const num = k=>{const v=parseFloat(S.d[k]);return isFinite(v)?v:0};
 
-let S;
+let S, ask=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;const b=$('inst');if(b)b.hidden=false});
+addEventListener('appinstalled',()=>{const b=$('inst');if(b)b.hidden=true});
 const fresh = ()=>({step:0,cat:null,sub:null,d:{},rows:[],c:{},no:null});
 const KEY='solarPick.v1';
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
@@ -306,7 +321,7 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function calc(){
   const d=S.d, s=S.sub;
   if(S.cat==='irr'){
-    let need, kW, hp, flow=0, tdh=0;
+    let need, kW, hp, k=1, flow=0, tdh=0;
     const press={flood:0,sprinkler:30,drip:15}[d.irrMethod]||0;
     if(s==='conv'){ hp=num('irrHp'); kW=hp*0.746; }
     else{
@@ -316,17 +331,18 @@ function calc(){
       flow = need/7;
       tdh = num('irrDepth')*1.1 + press + 3;
       const motor = flow*tdh*9.81/3600/0.5;
-      hp = up(HP, Math.max(motor/0.746,1));
+      [k,hp] = split(HP, Math.max(motor/0.746,1));
       kW = hp*0.746;
     }
-    const vfd = up(VFD,kW), kWp=kW*1.4, n=Math.ceil(kWp*1000/PANEL);
-    const items=[['قدرة الطلمبة',`${fmt(hp)} حصان (${fmt(kW)} ك.وات)`],['إنفرتر ري (VFD)',`${fmt(vfd)} ك.وات`],['الألواح الشمسية',`${n} لوح × ${PANEL} وات`],['قدرة الألواح',`${fmt(n*PANEL/1000)} ك.وات ذروة`],['مساحة الأرض للألواح',`حوالي ${fmt(n*3.6,0)} م²`]];
+    const vfd = up(VFD,kW), kWp=kW*k*1.4, n=Math.ceil(kWp*1000/PANEL);
+    const items=[['قدرة الطلمبة',times(k,`${fmt(hp)} حصان (${fmt(kW)} ك.وات)`)],['إنفرتر ري (VFD)',times(k,`${fmt(vfd)} ك.وات`)],['الألواح الشمسية',`${n} لوح × ${PANEL} وات`],['قدرة الألواح',`${fmt(n*PANEL/1000)} ك.وات ذروة`],['مساحة الأرض للألواح',`حوالي ${fmt(n*3.6,0)} م²`]];
     if(s!=='conv') items.push(['المياه اليومية',`حوالي ${fmt(need,0)} م³/يوم`],['التصرف وقت الشمس',`حوالي ${fmt(flow)} م³/ساعة`],['ارتفاع الرفع الكلي',`${fmt(tdh,0)} متر`]);
     const notes=['التشغيل حوالي 7 ساعات شمس في اليوم، وبيقل شوية في الشتا.'];
     if(s==='sub'&&hp<=3) notes.push('في القدرات الصغيرة دي ممكن طلمبة DC تكون أوفر وكفاءتها أعلى.');
-    if(hp>=100) notes.push('المشروع كبير، والمهندس ممكن يقترح تقسيمه على أكتر من طلمبة.');
+    if(k>1) notes.push(`المشروع كبير، فمحتاج ${k} طلمبات تقريبًا. المهندس بيحدد التقسيم بعد المعاينة.`);
+    else if(hp>=100) notes.push('المشروع كبير، والمهندس ممكن يقترح تقسيمه على أكتر من طلمبة.');
     if(s==='conv') notes.push('هنتأكد من حالة الطلمبة والموتور ونوع الكهربا (3 فاز) في المعاينة.');
-    return {head:`طلمبة ${fmt(hp)} حصان + ${n} لوح شمسي`,items,notes};
+    return {head:`${k>1?k+' طلمبات × ':'طلمبة '}${fmt(hp)} حصان + ${n} لوح شمسي`,items,notes};
   }
   if(S.cat==='light'){
     const cnt=Math.max(1,Math.round(num('lgCount'))), h=num('lgHours'), days=parseFloat(d.lgDays)||2;
@@ -339,9 +355,9 @@ function calc(){
     }else{
       W=num('lgW'); wh=W*h*(d.lgMode==='smart'?0.65:1); label=`كشاف LED ${fmt(W)} وات`;
     }
-    const pv=up(LPV, wh/(PSH*0.75)), ah=up(LBAT, wh*days/0.9/12.8);
+    const [pk,pv]=split(LPV, wh/(PSH*0.75)), [bk,ah]=split(LBAT, wh*days/0.9/12.8);
     const pole = s==='flood'?'على سور أو عمود 6–8 م':s==='home'?'—':W<=20?'3–4 متر':W<=40?'5–6 متر':W<=60?'6–7 متر':W<=100?'8–9 متر':'10–12 متر';
-    const items=[['الوحدة',label],['لوح شمسي لكل وحدة',`${pv} وات`],['بطارية ليثيوم لكل وحدة',`${ah} أمبير 12.8 فولت`],['عدد الوحدات',`${cnt}`],['إجمالي قدرة الإضاءة',`${fmt(W*cnt/1000,2)} ك.وات`]];
+    const items=[['الوحدة',label],['لوح شمسي لكل وحدة',times(pk,`${pv} وات`)],['بطارية ليثيوم لكل وحدة',times(bk,`${ah} أمبير 12.8 فولت`)],['عدد الوحدات',`${cnt}`],['إجمالي قدرة الإضاءة',`${fmt(W*cnt/1000,2)} ك.وات`]];
     if(s!=='home') items.splice(3,0,['ارتفاع العمود',pole]);
     const notes=[`البطارية بتكفي ${days===1?'ليلة':days===2?'ليلتين':days+' ليالي'} من غير شمس.`];
     if(d.lgMode==='smart'&&s!=='home') notes.push('التخفيت الذكي بيقلل الإضاءة بعد منتصف الليل وبيرجعها كاملة مع الحركة، فبيصغّر البطارية.');
@@ -357,12 +373,12 @@ function calc(){
     const maxN=Math.floor(roof/3.8);
     if(roof>0&&n>maxN){n=maxN;notes.push(`مساحة السطح تشيل حوالي ${maxN} لوح بس، فالتغطية هتكون أقل من المطلوب.`);}
     n=Math.max(n,1);
-    const kWp=n*PANEL/1000, inv=up(OGINV,kWp/1.15), prod=kWp*YIELD;
-    if(d.ogPhase==='1'&&inv>8) notes.push('القدرة دي محتاجة عداد 3 فاز، والمهندس هيراجع ده مع شركة الكهرباء.');
+    const kWp=n*PANEL/1000, [ik,inv]=split(OGINV,kWp/1.15), prod=kWp*YIELD;
+    if(d.ogPhase==='1'&&inv*ik>8) notes.push('القدرة دي محتاجة عداد 3 فاز، والمهندس هيراجع ده مع شركة الكهرباء.');
     notes.push('المنظومة المتصلة بتفصل وقت انقطاع الكهربا للأمان. لو محتاج كهربا وقت الانقطاع اختار الهجين.');
     return {head:`منظومة ${fmt(kWp)} ك.وات على السطح`,items:[
       ['الاستهلاك الشهري',`حوالي ${fmt(monthly,0)} ك.وات.س`],
-      ['الألواح الشمسية',`${n} لوح × ${PANEL} وات`],['إنفرتر متصل بالشبكة',`${inv} ك.وات ${d.ogPhase==='1'?'فاز واحد':'3 فاز'}`],
+      ['الألواح الشمسية',`${n} لوح × ${PANEL} وات`],['إنفرتر متصل بالشبكة',times(ik,`${inv} ك.وات ${d.ogPhase==='1'?'فاز واحد':'3 فاز'}`)],
       ['مساحة السطح المطلوبة',`حوالي ${fmt(n*3.8,0)} م²`],['الإنتاج الشهري المتوقع',`حوالي ${fmt(prod/12,0)} ك.وات.س`],
       ['نسبة تغطية الاستهلاك',`${fmt(Math.min(100,prod/(monthly*12)*100),0)}%`],
       ['التوفير السنوي التقريبي',`${fmt(prod*price,0)} جنيه`],['تقليل الانبعاثات',`حوالي ${fmt(prod*0.45/1000)} طن CO₂ في السنة`]],notes};
@@ -371,7 +387,7 @@ function calc(){
     const daily=S.rows.reduce((a,r)=>a+(+r[1]||0)*(+r[2]||0)*(+r[3]||0),0);
     const peak=S.rows.reduce((a,r)=>a+(+r[1]||0)*(+r[2]||0),0);
     const motor=Math.max(0,...S.rows.filter(r=>/ثلاجة|فريزر|تكييف|طلمبة|غسالة/.test(r[0])).map(r=>+r[1]||0));
-    const inv=up(OFINV,(peak+motor*2)*1.5/1000), V=inv<=1?12:inv<=3.6?24:48;
+    const [ik,inv]=split(OFINV,(peak+motor*2)*1.5/1000), V=inv<=1?12:inv<=3.6?24:48;
     const n=Math.max(1,Math.ceil(daily/(PSH*0.7)/PANEL));
     const days=parseFloat(d.ofDays)||1, li=d.ofBat==='li';
     const kWh=daily*days/(li?0.9:0.5)/0.95/1000;
@@ -379,16 +395,59 @@ function calc(){
     if(li){const mod=V*1.0667*0.1; const m=Math.max(1,Math.ceil(kWh/mod)); bat=`${m} بطارية ليثيوم ${fmt(V*1.0667,1)} فولت 100 أمبير`;}
     else{const per=V/12; const m=Math.max(per,Math.ceil(kWh*1000/(12*200)/per)*per); bat=`${m} بطارية جل 12 فولت 200 أمبير`;}
     const notes=[];
-    if(peak>=inv*1000) notes.push('الحمل الأقصى عالي، شغّل الأجهزة التقيلة في أوقات مختلفة.');
+    if(peak>=inv*ik*1000) notes.push('الحمل الأقصى عالي، شغّل الأجهزة التقيلة في أوقات مختلفة.');
     if(S.rows.some(r=>/تكييف/.test(r[0]))) notes.push('التكييف بيكبّر المنظومة كتير، يفضّل تشغيله نهارًا على الشمس مباشرة.');
     if(S.sub==='hybrid') notes.push('في الهجين الشبكة بتشحن البطاريات وتشيل الحمل لما الشمس متكفيش.');
-    return {head:`إنفرتر ${fmt(inv)} ك.ف.أ + ${n} لوح + بطاريات ${fmt(kWh)} ك.وات.س`,items:[
+    return {head:`${times(ik,'إنفرتر '+fmt(inv)+' ك.ف.أ')} + ${n} لوح + بطاريات ${fmt(kWh)} ك.وات.س`,items:[
       ['الاستهلاك اليومي',`${fmt(daily/1000,2)} ك.وات.س`],['أقصى حمل في نفس الوقت',`${fmt(peak,0)} وات`],
-      ['إنفرتر/شاحن',`${fmt(inv)} ك.ف.أ — ${V} فولت`],['الألواح الشمسية',`${n} لوح × ${PANEL} وات (${fmt(n*PANEL/1000)} ك.وات)`],
+      ['إنفرتر/شاحن',times(ik,`${fmt(inv)} ك.ف.أ — ${V} فولت`)],['الألواح الشمسية',`${n} لوح × ${PANEL} وات (${fmt(n*PANEL/1000)} ك.وات)`],
       ['سعة البطاريات',`${fmt(kWh)} ك.وات.س — ${days<1?'نص يوم':days===1?'يوم':days===2?'يومين':days+' أيام'} احتياطي`],['البطاريات',bat],
       ['مساحة الألواح',`حوالي ${fmt(n*3.8,0)} م²`]],notes};
   }
   return null;
+}
+
+/* كل اللي العميل كتبه أو اختاره، عشان يوصل كامل في الرسالة */
+function inputs(){
+  const d=S.d, s=S.sub, pick=(k,m)=>m[d[k]]||d[k], o=[];
+  if(S.cat==='irr'){
+    const lift=`${fmt(num('irrDepth'))} متر`;
+    if(s==='conv') o.push(['نوع الطلمبة الحالية',pick('irrType',{sub:'غاطسة',surf:'سطحية'})],['عمق البئر أو ارتفاع الرفع',lift]);
+    else{
+      if(d.irrNeed==='area') o.push(['المساحة',`${fmt(num('irrArea'),2)} فدان`],['المحصول',pick('irrCrop',{veg:'خضروات',fruit:'فاكهة وموالح',palm:'نخيل',grain:'قمح وحبوب',fodder:'برسيم وأعلاف'})]);
+      else o.push(['المياه المطلوبة',`${fmt(num('irrWater'))} م³/يوم`]);
+      o.push([s==='sub'?'عمق المياه في البئر':'ارتفاع الرفع',lift],['طريقة الري',pick('irrMethod',{flood:'غمر',sprinkler:'رش',drip:'تنقيط'})]);
+    }
+  }else if(S.cat==='light'){
+    o.push(['ساعات التشغيل بالليل',`${fmt(num('lgHours'))} ساعة`]);
+    if(s!=='home') o.push(['نظام التشغيل',pick('lgMode',{smart:'تخفيت ذكي بعد نص الليل',full:'إضاءة كاملة طول الليل'})]);
+    o.push(['تكفي من غير شمس',pick('lgDays',{1:'ليلة',2:'ليلتين',3:'3 ليالي'})]);
+  }else if(S.cat==='ongrid'){
+    o.push(d.ogIn==='bill'?['الفاتورة الشهرية',`${fmt(num('ogBill'))} جنيه`]:['الاستهلاك الشهري',`${fmt(num('ogKwh'))} ك.وات.س`],['سعر الكيلووات',`${fmt(num('ogPrice'),2)} جنيه`],['مساحة السطح المتاحة',`${fmt(num('ogRoof'))} م²`],['التغطية المطلوبة',`${d.ogCov}%`],['نوع العداد',d.ogPhase==='1'?'فاز واحد':'3 فاز']);
+  }else{
+    o.push(['نوع البطاريات',pick('ofBat',{li:'ليثيوم',gel:'جل'})],['الاحتياطي من غير شمس',pick('ofDays',{0.5:'نص يوم',1:'يوم',2:'يومين',3:'3 أيام'})]);
+  }
+  return o;
+}
+/* رقم ناقص بيطلع ترشيح غلط، فلازم يتكتب الأول */
+function missing(){
+  const s=S.sub, d=S.d, need=S.cat==='irr'?(s==='conv'?[]:[d.irrNeed==='area'?['irrArea','المساحة']:['irrWater','كمية المياه'],['irrDepth',s==='sub'?'عمق المياه':'ارتفاع الرفع']])
+    :S.cat==='light'?[['lgCount','العدد'],['lgHours','ساعات التشغيل'],...(s==='home'?[['lgLamps','عدد اللمبات']]:[])]
+    :S.cat==='ongrid'?[d.ogIn==='bill'?['ogBill','قيمة الفاتورة']:['ogKwh','الاستهلاك الشهري'],['ogPrice','سعر الكيلووات'],['ogRoof','مساحة السطح']]:[];
+  const m=need.find(([k])=>!(num(k)>0));
+  if(m) return `اكتب ${m[1]} الأول`;
+  if(S.cat==='light'&&num('lgHours')>24) return 'ساعات التشغيل ماتزيدش عن 24';
+  if(S.cat==='offgrid'){
+    if(!S.rows.some(r=>+r[1]>0&&+r[2]>0&&+r[3]>0)) return 'اكتب جهاز واحد على الأقل بقدرته وعدده وساعاته';
+    if(S.rows.some(r=>+r[3]>24)) return 'ساعات الجهاز في اليوم ماتزيدش عن 24';
+  }
+  return '';
+}
+/* رقم الموبايل: بيقبل الأرقام العربي و‎+20 */
+function phone(v){
+  let p=String(v||'').replace(/[٠-٩]/g,x=>'٠١٢٣٤٥٦٧٨٩'.indexOf(x)).replace(/[^\d+]/g,'').replace(/^00/,'+');
+  if(/^(\+?20)1[0125]\d{8}$/.test(p)) p='0'+p.replace(/^\+?20/,'');
+  return /^01[0125]\d{8}$/.test(p)||/^\+(?!20)\d{9,14}$/.test(p)?p:'';
 }
 
 /* ========= عناصر الفورم ========= */
@@ -472,7 +531,7 @@ function render(){
   }
   else if(S.step===2){
     const c=S.c;
-    m.innerHTML=`<h2>بيانات التواصل</h2><p class="hint">عشان مهندس الشركة يكلمك ويحدد ميعاد المعاينة والسعر.</p>
+    m.innerHTML=`<h2>سجّل بياناتك</h2><p class="hint">واتساب هيفتح وطلبك مكتوب فيه كامل. دوس «إرسال» وهيوصل لمهندس الشركة.</p>
       <form class="form" id="cform" onsubmit="return false" style="margin-top:18px;max-width:760px">
         <div class="row2">${F('cName','الاسم *',`<input class="txt" id="cName" autocomplete="name" value="${esc(c.cName)}">`)}${F('cPhone','رقم الموبايل / واتساب *',`<input class="txt" id="cPhone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="01xxxxxxxxx" value="${esc(c.cPhone)}">`)}</div>
         <div class="row2">${F('cGov','المحافظة *',`<select id="cGov"><option value="">اختار…</option>${GOVS.map(g=>`<option${c.cGov===g?' selected':''}>${g}</option>`).join('')}</select>`)}${F('cAddr','المركز / القرية / العنوان',`<input class="txt" id="cAddr" value="${esc(c.cAddr)}">`)}</div>
@@ -480,45 +539,46 @@ function render(){
         ${F('cNotes','ملاحظات',`<textarea id="cNotes" placeholder="مثلًا: عندي بئر شغال بموتور ديزل، أو عاوز تقسيط">${esc(c.cNotes)}</textarea>`)}
         <p class="err" id="cErr"></p>
       </form>
-      <div class="nav"><button type="button" class="btn sec" data-go="1">رجوع</button><button type="button" class="btn pri" id="finish">جهّز الطلب</button></div>`;
+      <div class="nav"><button type="button" class="btn sec" data-go="1">رجوع</button><button type="button" class="btn pri" id="finish" style="background:#15803d;color:#fff">سجّل وابعت على واتساب</button></div>`;
   }
   else{
     const r=calc(), c=S.c;
     const msg=encodeURIComponent(text());
-    m.innerHTML=`<h2>طلبك جاهز</h2><p class="hint">ابعته للشركة على واتساب، أو انسخه وابعته بأي طريقة.</p>
+    m.innerHTML=`<h2>فاضل دوسة واحدة</h2><div class="todo"><b>دوس «إرسال» جوه واتساب</b>طلبك مكتوب هناك وجاهز. لو واتساب مافتحش، افتحه من هنا:<a class="btn wa" style="margin-top:10px;width:100%" href="${waURL(CFG.whatsapp)}?text=${msg}" target="_blank" rel="noopener">افتح واتساب وابعت الطلب</a></div>
       <div class="ticket">
         <div class="l"><p class="no">رقم الطلب ${esc(S.no)}</p><h3 style="font-size:22px;margin:6px 0 2px">${esc(sub().name)}</h3><p>${esc(cat().name)}</p>
           <p class="head" style="font-size:22px;font-weight:700;margin:14px 0">${esc(r.head)}</p>
           <dl>${r.items.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl></div>
-        <div class="r"><h3>بيانات العميل</h3><dl style="margin-top:8px">${[['الاسم',c.cName],['الموبايل',c.cPhone],['المحافظة',c.cGov],['العنوان',c.cAddr],['وقت التواصل',c.cTime],['ملاحظات',c.cNotes]].filter(x=>x[1]).map(([a,b])=>`<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>
+        <div class="r"><h3>بياناتك واختياراتك</h3><dl style="margin-top:8px">${[...inputs(),['الاسم',c.cName],['الموبايل',c.cPhone],['المحافظة',c.cGov],['العنوان',c.cAddr],['وقت التواصل',c.cTime],['ملاحظات',c.cNotes]].filter(x=>x[1]).map(([a,b])=>`<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>
           <p class="hint" style="margin-top:14px">ده ترشيح مبدئي. المهندس هيأكد المقاس بعد المعاينة ويبعتلك عرض السعر.</p></div>
       </div>
-      <div class="actions"><a class="btn wa" href="${waURL(CFG.whatsapp)}?text=${msg}" target="_blank" rel="noopener">إرسال الطلب على واتساب</a><button type="button" class="btn sec" id="copy">نسخ الطلب</button><button type="button" class="btn sec" data-go="1">تعديل</button><button type="button" class="btn sec" id="reset">طلب جديد</button></div>
-      <p class="hint" style="color:var(--ok);font-weight:500">تم تسجيل طلبك، ومهندس من الشركة هيتواصل معاك قريب.</p><p class="hint">ابعت الطلب على واتساب <span dir="ltr">${CFG.whatsapp}</span>، أو كلّمنا على <span dir="ltr">${CFG.phones.join(' / ')}</span>.</p>
+      <div class="actions"><button type="button" class="btn sec" id="copy">نسخ الطلب</button><button type="button" class="btn sec" data-go="1">تعديل</button><button type="button" class="btn sec" id="reset">طلب جديد</button></div>
+      <p class="hint">واتساب الشركة <span dir="ltr">${CFG.whatsapp}</span>، أو كلّمنا على <span dir="ltr">${CFG.phones.join(' / ')}</span>.</p>
       <textarea id="copyBox" readonly aria-label="نص الطلب"></textarea>`;
   }
 }
 
 function text(){
-  const r=calc(), c=S.c;
-  return [`طلب منظومة طاقة شمسية — ${CFG.company}`,`رقم الطلب: ${S.no}`,'',
-    `النوع: ${cat().name} / ${sub().name}`,`الترشيح المبدئي: ${r.head}`,...r.items.map(([a,b])=>`• ${a}: ${b}`),
-    ...(S.cat==='offgrid'?['','الأجهزة:',...S.rows.filter(x=>+x[2]).map(x=>`- ${x[0]}: ${x[2]} × ${x[1]} وات × ${x[3]} ساعة`)]:[]),
-    '','بيانات العميل:',`الاسم: ${c.cName}`,`الموبايل: ${c.cPhone}`,`المحافظة: ${c.cGov}`,c.cAddr?`العنوان: ${c.cAddr}`:'',`وقت التواصل: ${c.cTime||'أي وقت'}`,c.cNotes?`ملاحظات: ${c.cNotes}`:''
-  ].filter((x,i,a)=>x!==''||a[i-1]!=='').join('\n');
+  const r=calc(), c=S.c, ph=phone(c.cPhone), L=a=>a.map(([x,y])=>`• ${x}: ${y}`);
+  const apps=S.cat==='offgrid'?['','*الأجهزة:*',...S.rows.filter(x=>+x[2]).map(x=>`- ${x[0]}: ${x[2]} × ${x[1]} وات × ${x[3]} ساعة`)]:[];
+  return [`*طلب جديد من تطبيق ${CFG.company}*`,`رقم الطلب: ${S.no}`,'',
+    '*بيانات العميل:*',`الاسم: ${c.cName.trim()}`,`الموبايل: ${ph}`,`المحافظة: ${c.cGov}`,...(c.cAddr?[`العنوان: ${c.cAddr}`]:[]),`وقت التواصل: ${c.cTime||'أي وقت'}`,...(c.cNotes?[`ملاحظات: ${c.cNotes}`]:[]),'',
+    '*المنظومة المطلوبة:*',`${cat().name} / ${sub().name}`,...L(inputs()),...apps,'',
+    `*الترشيح المبدئي:* ${r.head}`,...L(r.items)].join('\n');
 }
 
 function notify(){
-  if(!CFG.notifyEmail||S.sent) return;
+  const body=text();
+  if(!CFG.notifyEmail||S.sent===body) return;
   const r=calc(), c=S.c, data={
     _subject:`طلب جديد ${S.no} — ${sub().name} — ${c.cName}`, _template:'table', _captcha:'false',
-    'رقم الطلب':S.no, 'الاسم':c.cName, 'الموبايل':c.cPhone, 'المحافظة':c.cGov, 'العنوان':c.cAddr||'-', 'وقت التواصل':c.cTime||'أي وقت', 'ملاحظات':c.cNotes||'-',
-    'نوع المنظومة':`${cat().name} / ${sub().name}`, 'الترشيح المبدئي':r.head, 'التفاصيل':text()
+    'رقم الطلب':S.no, 'الاسم':c.cName, 'الموبايل':phone(c.cPhone), 'المحافظة':c.cGov, 'العنوان':c.cAddr||'-', 'وقت التواصل':c.cTime||'أي وقت', 'ملاحظات':c.cNotes||'-',
+    'نوع المنظومة':`${cat().name} / ${sub().name}`, 'الترشيح المبدئي':r.head, 'التفاصيل':body
   };
-  S.sent=true; save();
+  S.sent=body; save();
   try{
     fetch('https://formsubmit.co/ajax/'+encodeURIComponent(CFG.notifyEmail),{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)})
-      .then(x=>{if(!x.ok)throw 0}).catch(()=>{S.sent=false;save();});
+      .then(x=>x.json()).then(j=>{if(String(j.success)!=='true')throw 0}).catch(()=>{S.sent=false;save();});
   }catch(_){S.sent=false;}
 }
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('show'),2200);}
@@ -531,16 +591,18 @@ document.addEventListener('click',e=>{
   const ds=t.dataset;
   if(ds.cat){ if(S.cat!==ds.cat){S.cat=ds.cat;S.sub=null;S.no=null;} render(); save(); $('subs')?.scrollIntoView({behavior:'smooth',block:'nearest'}); }
   else if(ds.sub){ if(S.sub!==ds.sub){S.sub=ds.sub;S.d=DEF[S.cat](ds.sub);S.rows=(ROWS0[ds.sub]||[]).map(r=>[...r]);S.no=null;} render(); save(); }
-  else if(ds.go!==undefined){ go(+ds.go); }
+  else if(ds.go!==undefined){ const m=S.step===1&&+ds.go>1?missing():''; if(m) return toast(m); go(+ds.go); }
+  else if(t.id==='inst'&&ask){ ask.prompt(); ask.userChoice.finally(()=>{ask=null;t.hidden=true}); }
   else if(ds.seg){ S.d[ds.seg]=ds.v; const y=scrollY; render(); scrollTo(0,y); save(); }
   else if(ds.del!==undefined){ S.rows.splice(+ds.del,1); $('rows').innerHTML=rowsHTML(); refresh(); }
   else if(t.id==='addBlank'){ S.rows.push(['جهاز',100,1,1]); $('rows').innerHTML=rowsHTML(); refresh(); $(`r${S.rows.length-1}n`).select(); }
   else if(t.id==='finish'){
-    const c=S.c, ph=(c.cPhone||'').replace(/\D/g,'');
-    const err=!c.cName?.trim()?'اكتب اسمك':ph.length<8?'اكتب رقم موبايل صحيح':!c.cGov?'اختار المحافظة':'';
+    const c=S.c;
+    const err=!c.cName?.trim()?'اكتب اسمك':!phone(c.cPhone)?'اكتب رقم موبايل صحيح، زي 01012345678':!c.cGov?'اختار المحافظة':'';
     $('cErr').textContent=err;
-    if(err) return;
+    if(err){ $(!c.cName?.trim()?'cName':!phone(c.cPhone)?'cPhone':'cGov').focus(); return; }
     if(!S.no){const n=new Date(),p=x=>String(x).padStart(2,'0');S.no=`SOL-${String(n.getFullYear()).slice(2)}${p(n.getMonth()+1)}${p(n.getDate())}-${Math.floor(1000+Math.random()*9000)}`;}
+    const w=window.open(`${waURL(CFG.whatsapp)}?text=${encodeURIComponent(text())}`,'_blank'); if(w) try{w.opener=null}catch(_){}
     notify();
     go(3);
   }
@@ -572,7 +634,7 @@ function start(d){
   if(S.step===3&&!S.no) S.step=2;
   if(!(d&&d.step!==undefined)&&S.step===3) S=fresh();
   $('brand').textContent=CFG.company;
-  $('calls').innerHTML=CFG.phones.map(p=>`<a href="tel:${p}" aria-label="اتصل ${p}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg>${p}</a>`).join('');
+  $('calls').innerHTML=CFG.phones.map(p=>`<a href="tel:${p}" aria-label="اتصل ${p}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg>${p}</a>`).join('')+`<button type="button" class="inst" id="inst" ${ask?'':'hidden'}>ثبّت التطبيق</button>`;
   render();
 }
 window.claude?.hot?.snapshot(()=>S);
