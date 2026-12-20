@@ -298,6 +298,12 @@ const OFINV = [1,1.5,2,3,3.6,5,6,8,10,12,15,20,25,30];
 const LPV = [20,30,50,80,100,150,200,250,300,350,400,450,550];
 const LBAT = [12,20,30,40,50,60,80,100,120,150,200,250,300];
 
+/* الأنواع الموجودة عند الشركة، من غير أسعار */
+const PV={"جينكو":[[465],[475],[590],[620],[620,"باي فيشن"],[625],[650],[725]],"JA":[[550],[600],[620],[625],[635],[710],[715],[720],[730]],"تونج وي":[[610],[625],[715],[720]],"لونجي":[[650]],"كانديان":[[700]],"استرو":[[610],[625],[710]],"صن تك":[[620]],"ايكو":[[645],[775]],"زين شاين":[[730]]};
+const IV={"فيتشي VEICHI":[[5.5,4,""],[7.5,5.5,""],[10,7.5,""],[15,11,""],[20,15,""],[25,18,""],[30,22,""],[40,30,""],[50,37,""],[60,45,""],[75,55,""],[100,75,""],[125,93,""],[150,110,""],[180,132,""],[225,160,""]],"INVT":[[5.5,4,"GD100-004G-4-PV"],[7.5,5.5,"GD100-5R5G-4-PV"],[10,7.5,"GD100-7R5G-4-PV"],[15,11,"GD100-011G-4-PV"],[20,15,"GD100-015G-4-PV"],[25,18.5,"GD100-018G-4-PV"],[30,22,"GD100-022G-4-PV"],[40,30,"GD100-030G-4-PV"],[50,37,"GD100-037G-4-PV"],[60,45,"GD100-045G-4-PV"],[75,55,"GD100-055G-4-PV"],[100,75,"GD100-075G-4-PV"],[125,90,"GD100-090G-4-PV"],[150,110,"GD100-110G-4-PV"],[175,132,"GD100-132G-4-PV"],[220,160,"GD100-160G-4-PV"]],"فريكون FRECON":[[5.5,4,"PV200-4T-4.0B-H"],[7.5,5.5,"PV200-4T-5.5B-H"],[10,7.5,"PV200-4T-7.5B-H"],[15,11,"PV200-4T-011B-H"],[20,15,"PV200-4T-015B-H"],[25,18.5,"PV200-4T-018B-H"],[30,22,"PV200-4T-022B-H"],[40,30,"PV200-4T-030B-H"],[50,37,"PV200-4T-037B-H"],[60,45,"PV200-4T-045B-H"],[75,55,"PV200-4T-055B-H"],[100,75,"PV200-4T-075B-H"],[125,90,"PV200-4T-090B-H"],[150,110,"PV200-4T-110B-H"]],"SLANVERT":[[5.5,4,""],[7.5,5.5,""],[10,7.5,""],[15,11,""],[20,15,""],[25,18.5,""],[30,22,""],[40,30,""],[50,37,""],[60,45,""],[75,55,""],[100,75,""],[125,93,""],[150,110,""],[180,132,""]]}; // حصان، ك.وات، موديل
+const OI={"فليسيتي Felicity":[[1,12,"IVEM 1012"],[4,24,"IVEM 4024"],[6,48,"IVEM 6048"],[8,48,"IVEM 8048"],[12,48,"IVEM 12048"]],"DYNESS":[[4,0,""]],"Solis":[[5,0,""],[10,0,""],[18,0,""]]}; // ك.وات، فولت، موديل
+const BT={"فليسيتي Felicity":{"12":[200],"24":[100,200,300],"48":[100,200,300,500]},"DYNESS":{"24":[100],"48":[100,200,280]}}; // فولت: أمبير
+const AUTO='المهندس يختارلي الأنسب';
 const $ = i=>document.getElementById(i);
 const waURL = p=>'https://wa.me/2'+p.replace(/\D/g,'');
 const up = (a,x)=>a.find(v=>v>=x-1e-9) ?? a[a.length-1];
@@ -320,7 +326,7 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 
 /* ========= حسابات ========= */
 function calc(){
-  const d=S.d, s=S.sub;
+  const d=S.d, s=S.sub, pk0=(d.pv||'').split('|'), PW=+pk0[1]||PANEL, PB=pk0[1]?`${pk0[0]}${pk0[2]?' '+pk0[2]:''} `:'', A=PW/PANEL;
   if(S.cat==='irr'){
     let need, kW, hp, k=1, flow=0, tdh=0;
     const press={flood:0,sprinkler:30,drip:15}[d.irrMethod]||0;
@@ -335,10 +341,14 @@ function calc(){
       [k,hp] = split(HP, Math.max(motor/0.746,1));
       kW = hp*0.746;
     }
-    const vfd = up(VFD,kW), kWp=kW*k*1.4, n=Math.ceil(kWp*1000/PANEL);
-    const items=[['قدرة الطلمبة',times(k,`${fmt(hp)} حصان (${fmt(kW)} ك.وات)`)],['إنفرتر ري (VFD)',times(k,`${fmt(vfd)} ك.وات`)],['الألواح الشمسية',`${n} لوح × ${PANEL} وات`],['قدرة الألواح',`${fmt(n*PANEL/1000)} ك.وات ذروة`],['مساحة الأرض للألواح',`حوالي ${fmt(n*3.6,0)} م²`]];
+    const vfd = up(VFD,kW), kWp=kW*k*1.4, n=Math.ceil(kWp*1000/PW);
+    const L=IV[d.ivB], iz=L&&(+d.ivS?L.find(r=>r[0]===+d.ivS):L.find(r=>r[0]>=hp-1e-9)||L[L.length-1]);
+    const ivT=iz?`${d.ivB} ${fmt(iz[0])} حصان (${fmt(iz[1])} ك.وات)${iz[2]?' — '+iz[2]:''}`:`${fmt(vfd)} ك.وات`;
+    const items=[['قدرة الطلمبة',times(k,`${fmt(hp)} حصان (${fmt(kW)} ك.وات)`)],['إنفرتر ري (VFD)',times(k,ivT)],['الألواح الشمسية',`${n} لوح ${PB}× ${PW} وات`],['قدرة الألواح',`${fmt(n*PW/1000)} ك.وات ذروة`],['مساحة الأرض للألواح',`حوالي ${fmt(n*3.6*A,0)} م²`]];
     if(s!=='conv') items.push(['المياه اليومية',`حوالي ${fmt(need,0)} م³/يوم`],['التصرف وقت الشمس',`حوالي ${fmt(flow)} م³/ساعة`],['ارتفاع الرفع الكلي',`${fmt(tdh,0)} متر`]);
+    const low=iz&&iz[0]<hp-1e-9;
     const notes=['التشغيل حوالي 7 ساعات شمس في اليوم، وبيقل شوية في الشتا.'];
+    if(low) notes.push(`الإنفرتر اللي اخترته أصغر من الطلمبة (${fmt(hp)} حصان). المهندس هيراجعه معاك.`);
     if(s==='sub'&&hp<=3) notes.push('في القدرات الصغيرة دي ممكن طلمبة DC تكون أوفر وكفاءتها أعلى.');
     if(k>1) notes.push(`المشروع كبير، فمحتاج ${k} طلمبات تقريبًا. المهندس بيحدد التقسيم بعد المعاينة.`);
     else if(hp>=100) notes.push('المشروع كبير، والمهندس ممكن يقترح تقسيمه على أكتر من طلمبة.');
@@ -369,18 +379,18 @@ function calc(){
     const price=num('ogPrice')||1;
     const monthly = d.ogIn==='bill' ? num('ogBill')/price : num('ogKwh');
     const cov=(parseFloat(d.ogCov)||100)/100, roof=num('ogRoof');
-    let n=Math.ceil(monthly*12*cov/YIELD*1000/PANEL);
+    let n=Math.ceil(monthly*12*cov/YIELD*1000/PW);
     const notes=[];
-    const maxN=Math.floor(roof/3.8);
+    const maxN=Math.floor(roof/(3.8*A));
     if(roof>0&&n>maxN){n=maxN;notes.push(`مساحة السطح تشيل حوالي ${maxN} لوح بس، فالتغطية هتكون أقل من المطلوب.`);}
     n=Math.max(n,1);
-    const kWp=n*PANEL/1000, [ik,inv]=split(OGINV,kWp/1.15), prod=kWp*YIELD;
+    const kWp=n*PW/1000, [ik,inv]=split(OGINV,kWp/1.15), prod=kWp*YIELD;
     if(d.ogPhase==='1'&&inv*ik>8) notes.push('القدرة دي محتاجة عداد 3 فاز، والمهندس هيراجع ده مع شركة الكهرباء.');
     notes.push('المنظومة المتصلة بتفصل وقت انقطاع الكهربا للأمان. لو محتاج كهربا وقت الانقطاع اختار الهجين.');
     return {head:`منظومة ${fmt(kWp)} ك.وات على السطح`,items:[
       ['الاستهلاك الشهري',`حوالي ${fmt(monthly,0)} ك.وات.س`],
-      ['الألواح الشمسية',`${n} لوح × ${PANEL} وات`],['إنفرتر متصل بالشبكة',times(ik,`${inv} ك.وات ${d.ogPhase==='1'?'فاز واحد':'3 فاز'}`)],
-      ['مساحة السطح المطلوبة',`حوالي ${fmt(n*3.8,0)} م²`],['الإنتاج الشهري المتوقع',`حوالي ${fmt(prod/12,0)} ك.وات.س`],
+      ['الألواح الشمسية',`${n} لوح ${PB}× ${PW} وات`],['إنفرتر متصل بالشبكة',times(ik,`${inv} ك.وات ${d.ogPhase==='1'?'فاز واحد':'3 فاز'}`)],
+      ['مساحة السطح المطلوبة',`حوالي ${fmt(n*3.8*A,0)} م²`],['الإنتاج الشهري المتوقع',`حوالي ${fmt(prod/12,0)} ك.وات.س`],
       ['نسبة تغطية الاستهلاك',`${fmt(Math.min(100,prod/(monthly*12)*100),0)}%`],
       ['التوفير السنوي التقريبي',`${fmt(prod*price,0)} جنيه`],['تقليل الانبعاثات',`حوالي ${fmt(prod*0.45/1000)} طن CO₂ في السنة`]],notes};
   }
@@ -388,22 +398,26 @@ function calc(){
     const daily=S.rows.reduce((a,r)=>a+(+r[1]||0)*(+r[2]||0)*(+r[3]||0),0);
     const peak=S.rows.reduce((a,r)=>a+(+r[1]||0)*(+r[2]||0),0);
     const motor=Math.max(0,...S.rows.filter(r=>/ثلاجة|فريزر|تكييف|طلمبة|غسالة/.test(r[0])).map(r=>+r[1]||0));
-    const [ik,inv]=split(OFINV,(peak+motor*2)*1.5/1000), V=inv<=1?12:inv<=3.6?24:48;
-    const n=Math.max(1,Math.ceil(daily/(PSH*0.7)/PANEL));
+    const needK=(peak+motor*2)*1.5/1000, L=OI[d.oiB], [ik,inv]=L?(+d.oiS?[1,+d.oiS]:split(L.map(r=>r[0]),needK)):split(OFINV,needK);
+    const im=L&&L.find(r=>r[0]===inv), V=im&&im[1]||(inv<=1?12:inv<=3.6?24:48);
+    const n=Math.max(1,Math.ceil(daily/(PSH*0.7)/PW));
     const days=parseFloat(d.ofDays)||1, li=d.ofBat==='li';
     const kWh=daily*days/(li?0.9:0.5)/0.95/1000;
-    let bat;
-    if(li){const mod=V*1.0667*0.1; const m=Math.max(1,Math.ceil(kWh/mod)); bat=`${m} بطارية ليثيوم ${fmt(V*1.0667,1)} فولت 100 أمبير`;}
+    let bat; const bs=li&&BT[d.btB]&&BT[d.btB][V];
+    if(bs){const [bk,ah]=split(bs,kWh*1000/(V*1.0667)); bat=`${bk} بطارية ${d.btB} ليثيوم ${V} فولت ${ah} أمبير`;}
+    else if(li){const mod=V*1.0667*0.1; const m=Math.max(1,Math.ceil(kWh/mod)); bat=`${m} بطارية ليثيوم ${fmt(V*1.0667,1)} فولت 100 أمبير`;}
     else{const per=V/12; const m=Math.max(per,Math.ceil(kWh*1000/(12*200)/per)*per); bat=`${m} بطارية جل 12 فولت 200 أمبير`;}
     const notes=[];
+    if(+d.oiS&&inv<needK-1e-9) notes.push('الإنفرتر اللي اخترته أصغر من الأحمال. المهندس هيراجعه معاك.');
+    if(li&&BT[d.btB]&&!bs) notes.push(`بطاريات ${d.btB} مش موجودة ${V} فولت، والمهندس هيقترح البديل.`);
     if(peak>=inv*ik*1000) notes.push('الحمل الأقصى عالي، شغّل الأجهزة التقيلة في أوقات مختلفة.');
     if(S.rows.some(r=>/تكييف/.test(r[0]))) notes.push('التكييف بيكبّر المنظومة كتير، يفضّل تشغيله نهارًا على الشمس مباشرة.');
     if(S.sub==='hybrid') notes.push('في الهجين الشبكة بتشحن البطاريات وتشيل الحمل لما الشمس متكفيش.');
     return {head:`${times(ik,'إنفرتر '+fmt(inv)+' ك.ف.أ')} + ${n} لوح + بطاريات ${fmt(kWh)} ك.وات.س`,items:[
       ['الاستهلاك اليومي',`${fmt(daily/1000,2)} ك.وات.س`],['أقصى حمل في نفس الوقت',`${fmt(peak,0)} وات`],
-      ['إنفرتر/شاحن',times(ik,`${fmt(inv)} ك.ف.أ — ${V} فولت`)],['الألواح الشمسية',`${n} لوح × ${PANEL} وات (${fmt(n*PANEL/1000)} ك.وات)`],
+      ['إنفرتر/شاحن',times(ik,im?`${d.oiB} ${fmt(inv)} كيلو${im[2]?' — '+im[2]:''}${im[1]?` — ${V} فولت`:''}`:`${fmt(inv)} ك.ف.أ — ${V} فولت`)],['الألواح الشمسية',`${n} لوح ${PB}× ${PW} وات (${fmt(n*PW/1000)} ك.وات)`],
       ['سعة البطاريات',`${fmt(kWh)} ك.وات.س — ${days<1?'نص يوم':days===1?'يوم':days===2?'يومين':days+' أيام'} احتياطي`],['البطاريات',bat],
-      ['مساحة الألواح',`حوالي ${fmt(n*3.8,0)} م²`]],notes};
+      ['مساحة الألواح',`حوالي ${fmt(n*3.8*A,0)} م²`]],notes};
   }
   return null;
 }
@@ -427,6 +441,12 @@ function inputs(){
     o.push(d.ogIn==='bill'?['الفاتورة الشهرية',`${fmt(num('ogBill'))} جنيه`]:['الاستهلاك الشهري',`${fmt(num('ogKwh'))} ك.وات.س`],['سعر الكيلووات',`${fmt(num('ogPrice'),2)} جنيه`],['مساحة السطح المتاحة',`${fmt(num('ogRoof'))} م²`],['التغطية المطلوبة',`${d.ogCov}%`],['نوع العداد',d.ogPhase==='1'?'فاز واحد':'3 فاز']);
   }else{
     o.push(['نوع البطاريات',pick('ofBat',{li:'ليثيوم',gel:'جل'})],['الاحتياطي من غير شمس',pick('ofDays',{0.5:'نص يوم',1:'يوم',2:'يومين',3:'3 أيام'})]);
+  }
+  if(S.cat!=='light'){
+    const p=(d.pv||'').split('|'); o.push(['نوع الألواح',p[1]?`${p[0]} ${p[1]} وات${p[2]?' '+p[2]:''}`:AUTO]);
+    if(S.cat==='irr'){ o.push(['نوع الإنفرتر',d.ivB?d.ivB+(+d.ivS?` ${d.ivS} حصان`:''):AUTO]); if(s==='sub') o.push(['نوع الموتور',d.moB||AUTO],['نوع الطلمبة',d.puB||AUTO]); }
+    if(S.cat==='offgrid'){ o.push(['نوع الإنفرتر',d.oiB?d.oiB+(+d.oiS?` ${d.oiS} كيلو`:''):AUTO]); if(d.ofBat==='li') o.push(['ماركة البطاريات',d.btB||AUTO]); }
+    if(S.cat==='ongrid') o.push(['نوع الإنفرتر',(d.ogInv||'').trim()||AUTO]);
   }
   return o;
 }
@@ -457,6 +477,19 @@ const N=(id,unit,step=1)=>`<div class="in"><input id="${id}" type="number" input
 const SEL=(id,opts)=>`<select id="${id}">${opts.map(([v,t])=>`<option value="${v}"${String(S.d[id])===String(v)?' selected':''}>${t}</option>`).join('')}</select>`;
 const SEG=(id,label,opts)=>`<div class="f"><span>${label}</span><div class="seg" role="group" aria-label="${label}">${opts.map(([v,t])=>`<button type="button" data-seg="${id}" data-v="${v}" aria-pressed="${String(S.d[id])===String(v)}">${t}</button>`).join('')}</div></div>`;
 
+/* اختيار الأنواع: كل خانة أولها «المهندس يختارلي» */
+const opt=(v,t,c)=>`<option value="${esc(v)}"${String(c||'')===String(v)?' selected':''}>${esc(t)}</option>`;
+const BR=(id,label,list,auto=AUTO)=>F(id,label,`<select id="${id}">${opt('',auto,S.d[id])}${list.map(x=>Array.isArray(x)?opt(x[0],x[1],S.d[id]):opt(x,x,S.d[id])).join('')}</select>`);
+function pickHTML(){
+  if(S.cat==='light') return '';
+  const d=S.d, s=S.sub, L=IV[d.ivB], O=OI[d.oiB], K=Object.keys;
+  const pv=F('pv','نوع الألواح',`<select id="pv">${opt('',AUTO,d.pv)}${Object.entries(PV).map(([b,ws])=>`<optgroup label="${esc(b)}">${ws.map(w=>opt([b,...w].join('|'),`${b} ${w[0]} وات${w[1]?' '+w[1]:''}`,d.pv)).join('')}</optgroup>`).join('')}</select>`);
+  let h='';
+  if(S.cat==='irr') h=`<div class="row2">${BR('ivB','ماركة الإنفرتر',K(IV))}${L?BR('ivS','قدرة الإنفرتر',L.map(r=>[r[0],`${r[0]} حصان (${r[1]} ك.وات)`]),'حسب الحساب'):''}</div>${s==='sub'?`<div class="row2">${BR('moB','نوع الموتور',['بروسيلكت الهندي PROSELECT','هامر التركي HAMMER'])}${BR('puB','نوع الطلمبة',['HRZ'])}</div>`:''}`;
+  if(S.cat==='offgrid') h=`<div class="row2">${BR('oiB','ماركة الإنفرتر',K(OI))}${O?BR('oiS','قدرة الإنفرتر',O.map(r=>[r[0],`${r[0]} كيلو${r[2]?' — '+r[2]:''}`]),'حسب الحساب'):''}</div>${d.ofBat==='li'?BR('btB','ماركة البطاريات',K(BT)):''}`;
+  if(S.cat==='ongrid') h=F('ogInv','نوع الإنفرتر',`<input class="txt" id="ogInv" value="${esc(d.ogInv)}" placeholder="اكتب الماركة لو في بالك نوع معين">`,'سيبها فاضية والمهندس يختارلك الأنسب');
+  return `<h3 style="margin-top:8px">اختار الأنواع بنفسك</h3>${pv}${h}`;
+}
 function formHTML(){
   const s=S.sub, d=S.d;
   if(S.cat==='irr'){
@@ -472,7 +505,7 @@ function formHTML(){
       ${SEG('irrMethod','طريقة الري',[['flood','غمر'],['sprinkler','رش'],['drip','تنقيط']])}`;
   }
   if(S.cat==='light'){
-    const opts={aio:[30,60,100],split:[60,100,150,200],flood:[50,100,200,300],garden:[10,20,30]}[s];
+    const opts={aio:[30,60,100,120,150,200],split:[60,100,150,200],flood:[50,100,200,300],garden:[10,20,30]}[s];
     if(s==='home') return `
       <div class="row2">${F('lgCount','عدد الوحدات',N('lgCount','وحدة'))}${F('lgLamps','عدد اللمبات في الوحدة',N('lgLamps','لمبة'))}</div>
       ${F('lgHours','ساعات التشغيل بالليل',N('lgHours','ساعة',0.5))}
@@ -480,7 +513,7 @@ function formHTML(){
       ${SEG('lgDays','تكفي كام ليلة من غير شمس؟',[['1','ليلة'],['2','ليلتين'],['3','3 ليالي']])}`;
     const hint={aio:'30 للممرات والقرى، 60 للشارع الفرعي، 100 للشارع الرئيسي',split:'150 و200 للطرق السريعة والميادين',flood:'100 وات بيغطي حوالي 300 م² تقريبًا',garden:'إضاءة ديكور وممرات'}[s];
     return `
-      <div class="row2">${F('lgCount',s==='flood'?'عدد الكشافات':'عدد الأعمدة',N('lgCount','وحدة'))}${F('lgW','قدرة الكشاف',SEL('lgW',opts.map(w=>[w,w+' وات'])),hint)}</div>
+      <div class="row2">${F('lgCount',s==='flood'?'عدد الكشافات':'عدد الأعمدة',N('lgCount','وحدة'))}${F('lgW','قدرة الكشاف',SEL('lgW',opts.map(w=>[w,w+' وات'+(s==='aio'&&w>=120?' (AI-T)':'')])),hint)}</div>
       ${F('lgHours','ساعات التشغيل بالليل',N('lgHours','ساعة',0.5),'من المغرب للفجر حوالي 12 ساعة')}
       ${SEG('lgMode','نظام التشغيل',[['smart','تخفيت ذكي بعد نص الليل'],['full','إضاءة كاملة طول الليل']])}
       ${SEG('lgDays','تكفي كام ليلة من غير شمس؟',[['1','ليلة'],['2','ليلتين'],['3','3 ليالي']])}`;
@@ -527,7 +560,7 @@ function render(){
   }
   else if(S.step===1){
     m.innerHTML=`<h2>${esc(sub().name)}</h2><p class="hint">${esc(cat().name)} — عدّل الأرقام والترشيح بيتحدث على طول.</p>
-      <div class="two"><form class="form" id="form" onsubmit="return false">${formHTML()}</form><aside class="res" id="res" aria-live="polite">${resHTML()}</aside></div>
+      <div class="two"><form class="form" id="form" onsubmit="return false">${formHTML()}${pickHTML()}</form><aside class="res" id="res" aria-live="polite">${resHTML()}</aside></div>
       <div class="nav"><button type="button" class="btn sec" data-go="0">رجوع</button><button type="button" class="btn pri" data-go="2">التالي: بياناتك</button></div>`;
   }
   else if(S.step===2){
@@ -545,7 +578,7 @@ function render(){
   else{
     const r=calc(), c=S.c;
     const msg=encodeURIComponent(text());
-    m.innerHTML=`<h2>فاضل دوسة واحدة</h2><div class="todo"><b>دوس «إرسال» جوه واتساب</b>طلبك مكتوب هناك وجاهز. لو واتساب مافتحش، افتحه من هنا:<a class="btn wa" style="margin-top:10px;width:100%" href="${waURL(CFG.whatsapp)}?text=${msg}" target="_blank" rel="noopener">افتح واتساب وابعت الطلب</a></div>
+    m.innerHTML=`${S.done?`<h2>شكرًا ليك</h2><div class="todo"><b>مهندس الشركة هيتواصل معاك</b>احتفظ برقم الطلب: ${esc(S.no)}</div>`:`<h2>فاضل دوسة واحدة</h2><div class="todo"><b>دوس «إرسال» جوه واتساب</b>طلبك مكتوب هناك وجاهز. لو واتساب مافتحش، افتحه من هنا:<a class="btn wa" style="margin-top:10px;width:100%" href="${waURL(CFG.whatsapp)}?text=${msg}" target="_blank" rel="noopener">افتح واتساب وابعت الطلب</a><button type="button" class="btn sec" id="done" style="margin-top:8px;width:100%;background:#fff;color:#0d2a20">بعتها خلاص</button></div>`}
       <div class="ticket">
         <div class="l"><p class="no">رقم الطلب ${esc(S.no)}</p><h3 style="font-size:22px;margin:6px 0 2px">${esc(sub().name)}</h3><p>${esc(cat().name)}</p>
           <p class="head" style="font-size:22px;font-weight:700;margin:14px 0">${esc(r.head)}</p>
@@ -605,9 +638,10 @@ document.addEventListener('click',e=>{
     if(err){ $(!c.cName?.trim()?'cName':!phone(c.cPhone)?'cPhone':'cGov').focus(); return; }
     if(!S.no){const n=new Date(),p=x=>String(x).padStart(2,'0');S.no=`SOL-${String(n.getFullYear()).slice(2)}${p(n.getMonth()+1)}${p(n.getDate())}-${Math.floor(1000+Math.random()*9000)}`;}
     const w=window.open(`${waURL(CFG.whatsapp)}?text=${encodeURIComponent(text())}`,'_blank'); if(w) try{w.opener=null}catch(_){}
-    notify();
+    S.done=false; notify();
     go(3);
   }
+  else if(t.id==='done'){ S.done=true; go(3); }
   else if(t.id==='copy'){
     const txt=text();
     const fb=()=>{const b=$('copyBox');b.value=txt;b.style.display='block';b.select();toast('حدد النص وانسخه');};
@@ -620,7 +654,7 @@ document.addEventListener('input',e=>{
   const m=id.match(/^r(\d+)([nwqh])$/);
   if(m){ S.rows[+m[1]]['nwqh'.indexOf(m[2])]=m[2]==='n'?el.value:el.value; refresh(); }
   else if(id.startsWith('c')&&S.step===2){ S.c[id]=el.value; save(); }
-  else if(S.step===1&&id&&id!=='preset'){ S.d[id]=el.value; refresh(); }
+  else if(S.step===1&&id&&id!=='preset'){ S.d[id]=el.value; if(id==='ivB'||id==='oiB'){ S.d[id==='ivB'?'ivS':'oiS']=''; const y=scrollY; render(); scrollTo(0,y); save(); $(id).focus({preventScroll:true}); } else refresh(); }
 });
 document.addEventListener('change',e=>{
   if(e.target.id==='preset'&&e.target.value!==''){
