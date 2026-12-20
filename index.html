@@ -312,6 +312,7 @@ const num = k=>{const v=parseFloat(S.d[k]);return isFinite(v)?v:0};
 
 let S, ask=null;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;const b=$('inst');if(b)b.hidden=false});
+const inApp=!!window.HololApp, alone=matchMedia('(display-mode: standalone)').matches, droid=/Android/i.test(navigator.userAgent);
 addEventListener('appinstalled',()=>{const b=$('inst');if(b)b.hidden=true});
 const fresh = ()=>({step:0,cat:null,sub:null,d:{},rows:[],c:{},no:null});
 const KEY='solarPick.v1';
@@ -592,6 +593,7 @@ document.addEventListener('click',e=>{
   if(ds.cat){ if(S.cat!==ds.cat){S.cat=ds.cat;S.sub=null;S.no=null;} render(); save(); $('subs')?.scrollIntoView({behavior:'smooth',block:'nearest'}); }
   else if(ds.sub){ if(S.sub!==ds.sub){S.sub=ds.sub;S.d=DEF[S.cat](ds.sub);S.rows=(ROWS0[ds.sub]||[]).map(r=>[...r]);S.no=null;} render(); save(); }
   else if(ds.go!==undefined){ const m=S.step===1&&+ds.go>1?missing():''; if(m) return toast(m); go(+ds.go); }
+  else if(t.id==='inst'&&droid){ const a=document.createElement('a'); a.href='holol-altaqa.apk'; a.download='holol-altaqa.apk'; a.click(); toast('بعد التحميل افتح الملف ودوس تثبيت'); }
   else if(t.id==='inst'&&ask){ ask.prompt(); ask.userChoice.finally(()=>{ask=null;t.hidden=true}); }
   else if(ds.seg){ S.d[ds.seg]=ds.v; const y=scrollY; render(); scrollTo(0,y); save(); }
   else if(ds.del!==undefined){ S.rows.splice(+ds.del,1); $('rows').innerHTML=rowsHTML(); refresh(); }
@@ -634,7 +636,7 @@ function start(d){
   if(S.step===3&&!S.no) S.step=2;
   if(!(d&&d.step!==undefined)&&S.step===3) S=fresh();
   $('brand').textContent=CFG.company;
-  $('calls').innerHTML=CFG.phones.map(p=>`<a href="tel:${p}" aria-label="اتصل ${p}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg>${p}</a>`).join('')+`<button type="button" class="inst" id="inst" ${ask?'':'hidden'}>ثبّت التطبيق</button>`;
+  $('calls').innerHTML=CFG.phones.map(p=>`<a href="tel:${p}" aria-label="اتصل ${p}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg>${p}</a>`).join('')+`<button type="button" class="inst" id="inst" ${!inApp&&!alone&&(ask||droid)?'':'hidden'}>حمّل التطبيق</button>`;
   render();
 }
 window.claude?.hot?.snapshot(()=>S);
